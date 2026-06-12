@@ -1,0 +1,54 @@
+{
+    "city_grid": {
+        "rows": 3,
+        "cols": 3,
+        "row_labels": [
+            "A",
+            "B",
+            "C"
+        ],
+        "col_labels": [
+            1,
+            2,
+            3
+        ]
+    },
+    "network": {
+        "broker_ip": "127.0.0.1",
+        "analytics_ip": "127.0.0.1",
+        "monitor_ip": "127.0.0.1",
+        "sensor_pub_port": 5555,
+        "broker_pub_port": 5556,
+        "monitor_req_rep_port": 6000,
+        "control_req_rep_port": 6001,
+        "persist_push_pull_port": 7000,
+        "replica_push_pull_port": 7001,
+        "health_port": 7002
+    },
+    "sensors": {
+        "camera_period_s": 10,
+        "loop_period_s": 10,
+        "gps_period_s": 10,
+        "max_speed_kmh": 50
+    },
+    "semaforos": {
+        "ciclo_normal_verde_s": 15,
+        "ciclo_normal_rojo_s": 15,
+        "ciclo_congestion_verde_s": 25,
+        "ciclo_prioridad_verde_s": 60
+    },
+    "reglas": {
+        "congestion": {
+            "descripcion": "Lq >= 5 AND Vp <= 35 OR Cv >= 20",
+            "queue_threshold": 5,
+            "speed_threshold": 35,
+            "count_threshold": 20
+        },
+        "normal": {
+            "descripcion": "Lq < 5 AND Vp > 35 AND Cv < 20",
+            "queue_threshold": 5,
+            "speed_threshold": 35,
+            "count_threshold": 20
+        }
+    }
+}
